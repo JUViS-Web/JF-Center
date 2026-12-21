@@ -1,7 +1,7 @@
-const CACHE_NAME = "jf-center-v7";
+const CACHE_NAME = "jf-center-v8";
 const APP_FILES = [
   "./", "./index.html", "./dashboard.html", "./styles.css",
-  "./app.js", "./dashboard.js", "./tasks.js", "./developers.js", "./set-password.html", "./set-password.js", "./manifest.json", "./assets/icon.svg"
+  "./app.js", "./dashboard.js?v=7", "./tasks.js?v=7", "./developers.js", "./set-password.html", "./set-password.js", "./manifest.json", "./assets/icon.svg"
 ];
 
 self.addEventListener("install", event => {
