@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="de">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#e8edf3"><title>JF Center – Ticketstatus</title><link rel="manifest" href="./manifest.json"><link rel="stylesheet" href="./styles.css"></head>
+<body>
+<div class="app-shell">
+<header class="titlebar"><div class="titlebar-brand"><span class="brand-mark">JF</span><strong>JF CENTER</strong><span class="title-context">SUPPORTPORTAL</span></div><div class="titlebar-right"><span>Ticketstatus</span></div></header>
+<main class="workspace" style="max-width:980px;width:100%;margin:0 auto">
+<div class="page-heading"><div><div class="eyebrow">SUPPORTPORTAL</div><h1>Ticketstatus abfragen</h1><p>Gib deine Ticketnummer und den persönlichen Zugriffscode ein.</p></div></div>
+<div id="tracker-notice" class="inline-notice" hidden></div>
+<section class="panel"><div class="panel-header"><h2>Ticket aufrufen</h2></div>
+<form id="tracker-form"><div class="ticket-form-grid"><label>Ticketnummer<input name="ticket_number" inputmode="numeric" pattern="[0-9]+" required placeholder="z. B. 1001"></label><label>Persönlicher Zugriffscode<input name="access_code" autocomplete="off" required></label></div><div class="modal-actions"><button class="primary-button compact-button" type="submit">Ticketstatus anzeigen</button></div></form></section>
+<section id="tracker-result" class="panel" hidden></section>
+<div class="workspace-heading"><a href="./index.html" style="color:#42648b">Zur JF Center Anmeldung</a></div>
+</main></div>
+<script type="module" src="./track-ticket.js?v=1"></script>
+</body></html>
