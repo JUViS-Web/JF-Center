@@ -1,7 +1,5 @@
 import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.90.1/+esm";
 const supabase=createClient("https://qtoggqoxggzcxvkocoap.supabase.co","sb_publishable_fPiwo7_vH1pv1j6UJYuVdQ_Hqi-1IkG",{auth:{persistSession:true,autoRefreshToken:true}});
-import { initDevelopers } from "./developers.js";
-import { initTasks } from "./tasks.js";
 const $=s=>document.querySelector(s);
 let currentRole = null;
 const safe=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -63,11 +61,26 @@ async function load(){
  currentRole=dev.role;
  $("#user-email").textContent=dev.email;
  $("#user-role").textContent=({main_admin:"Hauptadministrator",admin:"Administrator",developer:"Entwickler",support:"Support",observer:"Beobachter"})[dev.role]||"Entwickler";
- if(dev.role==="main_admin") {
-  initDevelopers(supabase,dev,session);
+ $("#dashboard-content").hidden=false;
+ try {
+  if(dev.role==="main_admin") {
+   const {initDevelopers}=await import("./developers.js");
+   initDevelopers(supabase,dev,session);
+  } else {
+   const devButton=document.querySelector("#new-developer-button");
+   if(devButton) devButton.hidden=true;
+  }
+ } catch(e) {
+  console.error("Entwicklerverwaltung konnte nicht initialisiert werden:",e);
+  showStartupError("Entwicklerverwaltung",e);
  }
- initTasks(supabase,dev,session);
- if(dev.role!=="main_admin") { const devButton=document.querySelector("#new-developer-button"); if(devButton) devButton.hidden=true; }
+ try {
+  const {initTasks}=await import("./tasks.js");
+  initTasks(supabase,dev,session);
+ } catch(e) {
+  console.error("Aufgabenverwaltung konnte nicht initialisiert werden:",e);
+  showStartupError("Aufgabenverwaltung",e);
+ }
  const specs=[
   ["programs",supabase.from("jfc_programs").select("id",{count:"exact",head:true})],
   ["tasks",supabase.from("jfc_tasks").select("id",{count:"exact",head:true}).neq("status","done")],
@@ -85,5 +98,18 @@ async function load(){
  renderRibbon("start");showPage("overview");
  $("#dashboard-content").hidden=false;
 }
+function showStartupError(area,error){
+ const content=document.querySelector(".content");
+ if(!content)return;
+ let box=document.querySelector("#startup-error");
+ if(!box){box=document.createElement("section");box.id="startup-error";box.className="inline-notice";content.prepend(box);}
+ box.hidden=false;
+ box.dataset.type="error";
+ box.textContent=area+" konnte nicht geladen werden: "+(error?.message||String(error));
+}
 $("#logout-button")?.addEventListener("click",async()=>{await supabase.auth.signOut();location.replace("./index.html");});
-load().catch(e=>{console.error("Dashboard:",e);location.replace("./index.html");});
+load().catch(e=>{
+ console.error("Dashboard-Start:",e);
+ $("#dashboard-content").hidden=false;
+ showStartupError("Dashboard",e);
+});
