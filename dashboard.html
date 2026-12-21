@@ -1,11 +1,62 @@
-<!doctype html><html lang="de"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#171b22"><title>JF Center – Dashboard</title><link rel="manifest" href="./manifest.json"><link rel="stylesheet" href="./styles.css"><link rel="icon" href="./assets/icon.svg" type="image/svg+xml"></head>
-<body class="dashboard-body"><div id="dashboard-content" class="dashboard-shell" hidden>
-<header class="topbar"><a class="top-brand" href="./dashboard.html"><span class="brand-mark small">JF<span>C</span></span><span>JF Center</span></a><div class="top-actions"><span class="role-label" id="user-role">Entwickler</span><button id="logout-button" class="secondary-button" type="button">Abmelden</button></div></header>
-<main class="dashboard-main"><section class="welcome-section"><div><p class="eyebrow">ENTWICKLERBEREICH</p><h1>Übersicht</h1><p class="intro">Willkommen zurück, <strong id="welcome-name">Entwickler</strong>.</p></div><p class="account-email" id="user-email"></p></section>
-<section class="metric-grid" aria-label="Systemübersicht">
-<article class="metric"><span>Programme</span><strong data-count="programs">–</strong><small>Registrierte JF-Anwendungen</small></article>
-<article class="metric"><span>Offene Aufgaben</span><strong data-count="tasks">–</strong><small>Noch nicht abgeschlossen</small></article>
-<article class="metric"><span>Offene Fehler</span><strong data-count="bugs">–</strong><small>Gemeldete und aktive Fehler</small></article>
-<article class="metric"><span>Supporttickets</span><strong data-count="tickets">–</strong><small>Aktuell nicht abgeschlossene Tickets</small></article></section>
-<section class="content-section"><div class="section-heading"><div><p class="eyebrow">JF SOFTWAREFAMILIE</p><h2>Programme</h2></div></div><div id="program-list" class="program-list"><p class="muted">Programme werden geladen …</p></div></section>
-<p class="dashboard-note">Weitere Bereiche wie Aufgaben, Fehlerverwaltung, Releases und Entwicklerverwaltung werden schrittweise ergänzt.</p></main></div><script type="module" src="./dashboard.js"></script></body></html>
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#416b98">
+<title>JF Center – Entwicklerverwaltung</title>
+<link rel="manifest" href="./manifest.json">
+<link rel="stylesheet" href="./styles.css">
+<link rel="icon" href="./assets/icon.svg" type="image/svg+xml">
+</head>
+<body class="dashboard-body">
+<div id="dashboard-content" class="desktop-app" hidden>
+  <header class="titlebar">
+    <div class="titlebar-left"><span class="app-icon">JF</span><strong>JF Center</strong><span class="title-context">Entwicklungs- und Verwaltungsplattform</span></div>
+    <div class="titlebar-right"><span id="user-role">Entwickler</span><button id="logout-button" type="button" title="Abmelden" aria-label="Abmelden">↪</button></div>
+  </header>
+  <div class="quick-access">
+    <button type="button" data-page="overview" title="Übersicht">⌂</button>
+    <button type="button" data-page="programs" title="Programme">▦</button>
+    <span class="quick-separator"></span><span class="quick-caption">JF SOFTWAREFAMILIE · ENTWICKLERZENTRALE</span>
+    <span class="quick-spacer"></span><span id="user-email" class="account-email"></span>
+  </div>
+  <nav class="tabbar" aria-label="Hauptnavigation">
+    <button class="file-tab" type="button" data-tab="file">Datei</button>
+    <button class="nav-item active" type="button" data-tab="start">Start</button>
+    <button class="nav-item" type="button" data-tab="programs">Programme</button>
+    <button class="nav-item" type="button" data-tab="development">Entwicklung</button>
+    <button class="nav-item" type="button" data-tab="support">Support</button>
+    <button class="nav-item" type="button" data-tab="system">System</button>
+  </nav>
+  <section id="ribbon" class="ribbon" aria-label="Werkzeuge"></section>
+  <main class="workspace">
+    <div class="workspace-heading"><span>JF Center</span><span>›</span><strong id="breadcrumb">Übersicht</strong></div>
+    <div class="content">
+      <section id="page-overview" class="page-view">
+        <div class="page-heading"><div><div class="eyebrow">ENTWICKLERZENTRALE</div><h1>Übersicht</h1><p>Systemstatus und aktuelle Vorgänge der JF Softwarefamilie.</p></div><div class="heading-mark">JF</div></div>
+        <div class="stats-grid">
+          <article class="stat-card"><div class="stat-top"><span>Programme</span><span class="stat-symbol">▦</span></div><div class="stat-value" data-count="programs">–</div><div class="stat-note">Registrierte Anwendungen</div></article>
+          <article class="stat-card"><div class="stat-top"><span>Offene Aufgaben</span><span class="stat-symbol">☷</span></div><div class="stat-value" data-count="tasks">–</div><div class="stat-note">Noch nicht abgeschlossen</div></article>
+          <article class="stat-card"><div class="stat-top"><span>Offene Fehler</span><span class="stat-symbol">⚠</span></div><div class="stat-value" data-count="bugs">–</div><div class="stat-note">Gemeldete und aktive Fehler</div></article>
+          <article class="stat-card"><div class="stat-top"><span>Supporttickets</span><span class="stat-symbol">✉</span></div><div class="stat-value" data-count="tickets">–</div><div class="stat-note">Nicht abgeschlossene Tickets</div></article>
+        </div>
+        <div class="dashboard-grid">
+          <section class="panel"><div class="panel-header"><h2>Programme der JF Softwarefamilie</h2><button class="subtle-link" type="button" data-page="programs">Alle Programme ›</button></div><div id="program-list" class="program-list"><p class="empty-note">Programme werden geladen …</p></div></section>
+          <section class="panel"><div class="panel-header"><h2>Arbeitsbereich</h2></div><div class="panel-body"><p>Die zentrale Verwaltung für Programme, Aufgaben, Fehler, Support und Systembetrieb.</p><div class="quick-grid"><button type="button" class="quick-tile" data-page="development-tasks"><span>☷</span><strong>Aufgaben</strong></button><button type="button" class="quick-tile" data-page="support-tickets"><span>✉</span><strong>Support</strong></button><button type="button" class="quick-tile" data-page="system-monitoring"><span>◉</span><strong>Systemstatus</strong></button></div></div></section>
+        </div>
+      </section>
+      <section id="page-programs" class="page-view" hidden>
+        <div class="page-heading"><div><div class="eyebrow">JF SOFTWAREFAMILIE</div><h1>Programme</h1><p>Registrierte Anwendungen und ihre aktuellen Entwicklungsstände.</p></div></div>
+        <section class="panel"><div class="panel-header"><h2>Programmverzeichnis</h2></div><div id="program-list-full" class="program-list"><p class="empty-note">Programme werden geladen …</p></div></section>
+      </section>
+      <section id="page-placeholder" class="page-view" hidden>
+        <div class="page-heading"><div><div class="eyebrow" id="placeholder-eyebrow">ARBEITSBEREICH</div><h1 id="placeholder-title">Bereich</h1><p id="placeholder-description"></p></div></div>
+        <section class="panel"><div class="panel-header"><h2>Arbeitsbereich</h2></div><div class="empty-note"><strong>Dieser Bereich wird als Nächstes eingerichtet.</strong><p>Die Navigation ist vorbereitet. Die Funktionen und Datenansichten werden schrittweise ergänzt.</p></div></section>
+      </section>
+    </div>
+  </main>
+  <footer class="statusbar"><span class="status-light"></span><span>Angemeldet</span><span class="status-spacer"></span><span>JF Center</span><span>Interner Entwicklerbereich</span></footer>
+</div>
+<script type="module" src="./dashboard.js"></script>
+</body></html>
