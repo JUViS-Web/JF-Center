@@ -65,6 +65,21 @@
           <div class="table-footer"><span id="task-count">– Aufgaben</span><span>Hauptaufgaben und Unteraufgaben</span></div>
         </section>
       </section>
+      <section id="page-bugs" class="page-view" hidden>
+        <div class="page-heading"><div><div class="eyebrow">QUALITÄTSSICHERUNG</div><h1>Fehlerverwaltung</h1><p>Fehler zentral erfassen, priorisieren, zuweisen und bis zur Behebung nachverfolgen.</p></div><button id="new-bug-button" class="primary-button compact-button" type="button">＋ Fehler melden</button></div>
+        <div id="bug-notice" class="inline-notice" hidden></div>
+        <section class="panel">
+          <div class="bug-toolbar">
+            <input id="bug-search" type="search" placeholder="Fehler suchen …" aria-label="Fehler suchen">
+            <select id="bug-program-filter" aria-label="Programm filtern"><option value="">Alle Programme</option></select>
+            <select id="bug-severity-filter" aria-label="Schweregrad filtern"><option value="">Alle Schweregrade</option><option value="critical">Kritisch</option><option value="high">Hoch</option><option value="medium">Mittel</option><option value="low">Niedrig</option></select>
+            <select id="bug-status-filter" aria-label="Status filtern"><option value="">Alle Status</option><option value="reported">Gemeldet</option><option value="confirmed">Bestätigt</option><option value="in_progress">In Bearbeitung</option><option value="fixed">Behoben</option><option value="tested">Getestet</option><option value="closed">Geschlossen</option></select>
+          </div>
+          <div class="bug-summary" id="bug-summary"></div>
+          <div class="table-scroll"><table class="data-table"><thead><tr><th>Fehler</th><th>Programm</th><th>Schweregrad</th><th>Status</th><th>Quelle</th><th>Vorkommen</th><th>Zuletzt gesehen</th><th></th></tr></thead><tbody id="bug-table-body"><tr><td colspan="8" class="table-empty">Fehler werden geladen …</td></tr></tbody></table></div>
+          <div class="table-footer"><span id="bug-count">– Fehler</span><span>Manuelle und automatisch erkannte Fehler</span></div>
+        </section>
+      </section>
       <section id="page-developers" class="page-view" hidden>
         <div class="page-heading"><div><div class="eyebrow">BENUTZERVERWALTUNG</div><h1>Entwickler</h1><p>Entwicklerkonten, Rollen und Programmzuweisungen verwalten.</p></div><button id="new-developer-button" class="primary-button compact-button" type="button">＋ Entwickler anlegen</button></div>
         <section class="panel">
