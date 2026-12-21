@@ -1,0 +1,11 @@
+<!doctype html><html lang="de"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#171b22"><title>JF Center – Dashboard</title><link rel="manifest" href="./manifest.json"><link rel="stylesheet" href="./styles.css"><link rel="icon" href="./assets/icon.svg" type="image/svg+xml"></head>
+<body class="dashboard-body"><div id="dashboard-content" class="dashboard-shell" hidden>
+<header class="topbar"><a class="top-brand" href="./dashboard.html"><span class="brand-mark small">JF<span>C</span></span><span>JF Center</span></a><div class="top-actions"><span class="role-label" id="user-role">Entwickler</span><button id="logout-button" class="secondary-button" type="button">Abmelden</button></div></header>
+<main class="dashboard-main"><section class="welcome-section"><div><p class="eyebrow">ENTWICKLERBEREICH</p><h1>Übersicht</h1><p class="intro">Willkommen zurück, <strong id="welcome-name">Entwickler</strong>.</p></div><p class="account-email" id="user-email"></p></section>
+<section class="metric-grid" aria-label="Systemübersicht">
+<article class="metric"><span>Programme</span><strong data-count="programs">–</strong><small>Registrierte JF-Anwendungen</small></article>
+<article class="metric"><span>Offene Aufgaben</span><strong data-count="tasks">–</strong><small>Noch nicht abgeschlossen</small></article>
+<article class="metric"><span>Offene Fehler</span><strong data-count="bugs">–</strong><small>Gemeldete und aktive Fehler</small></article>
+<article class="metric"><span>Supporttickets</span><strong data-count="tickets">–</strong><small>Aktuell nicht abgeschlossene Tickets</small></article></section>
+<section class="content-section"><div class="section-heading"><div><p class="eyebrow">JF SOFTWAREFAMILIE</p><h2>Programme</h2></div></div><div id="program-list" class="program-list"><p class="muted">Programme werden geladen …</p></div></section>
+<p class="dashboard-note">Weitere Bereiche wie Aufgaben, Fehlerverwaltung, Releases und Entwicklerverwaltung werden schrittweise ergänzt.</p></main></div><script type="module" src="./dashboard.js"></script></body></html>
