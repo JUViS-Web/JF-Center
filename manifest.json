@@ -1,0 +1,21 @@
+{
+  "id": "./",
+  "name": "JF Center",
+  "short_name": "JF Center",
+  "description": "Zentrale Entwicklungs- und Verwaltungsplattform der JF Softwarefamilie.",
+  "lang": "de",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#11151b",
+  "theme_color": "#171b22",
+  "icons": [
+    {
+      "src": "./assets/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
