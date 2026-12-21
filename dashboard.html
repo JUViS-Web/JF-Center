@@ -118,6 +118,33 @@
           <div class="table-footer"><span id="developer-count">– Entwickler</span><span>Verwaltung durch Hauptadministrator</span></div>
         </section>
       </section>
+      <section id="page-system-monitoring" class="page-view" hidden>
+        <div class="page-heading"><div><div class="eyebrow">SYSTEMBETRIEB</div><h1>Systemüberwachung</h1><p>Live-Prüfung der JF-Center-Datenbank und Übersicht der registrierten Programme.</p></div><button id="monitor-refresh" class="primary-button compact-button" type="button">↻ Prüfung aktualisieren</button></div>
+        <div id="monitor-notice" class="inline-notice" hidden></div>
+        <div class="system-status-grid" id="monitor-status-grid"><article class="system-status-card"><span class="system-status-dot pending"></span><div><strong>Prüfung läuft</strong><small>Verbindung wird geprüft …</small></div></article></div>
+        <section class="panel"><div class="panel-header"><h2>Programmstatus</h2><span id="monitor-last-check" class="system-muted">Noch keine Prüfung</span></div><div class="table-scroll"><table class="data-table"><thead><tr><th>Programm</th><th>Status</th><th>Offene Aufgaben</th><th>Offene Fehler</th><th>Offene Tickets</th></tr></thead><tbody id="monitor-program-body"><tr><td colspan="5" class="table-empty">Wird geprüft …</td></tr></tbody></table></div></section>
+        <p class="system-footnote">Die Prüfung kontrolliert die Erreichbarkeit der verbundenen Supabase-Datenbank und die abrufbaren JF-Center-Daten. Sie ist kein externer Verfügbarkeitsmonitor für die GitHub-Pages-Webseiten.</p>
+      </section>
+      <section id="page-system-backups" class="page-view" hidden>
+        <div class="page-heading"><div><div class="eyebrow">DATENSICHERUNG</div><h1>Backups</h1><p>Sicherungsstände dokumentieren und den Bearbeitungsstatus nachverfolgen.</p></div><button id="new-backup-button" class="primary-button compact-button" type="button">＋ Backup dokumentieren</button></div>
+        <div id="backup-notice" class="inline-notice" hidden></div>
+        <div class="system-note">JF Center dokumentiert hier Backups. Das tatsächliche Erstellen und Wiederherstellen einer Datensicherung erfolgt weiterhin über den jeweiligen Speicher- bzw. Datenbankdienst.</div>
+        <section class="panel">
+          <div class="system-toolbar"><select id="backup-program-filter" aria-label="Programm filtern"><option value="">Alle Programme</option></select><select id="backup-status-filter" aria-label="Status filtern"><option value="">Alle Status</option><option value="pending">Ausstehend</option><option value="running">Läuft</option><option value="completed">Abgeschlossen</option><option value="failed">Fehlgeschlagen</option><option value="restored">Wiederhergestellt</option></select></div>
+          <div class="table-scroll"><table class="data-table"><thead><tr><th>Erstellt</th><th>Programm</th><th>Typ</th><th>Status</th><th>Speicherreferenz</th><th>Größe</th><th>Notiz</th><th></th></tr></thead><tbody id="backup-table-body"><tr><td colspan="8" class="table-empty">Backups werden geladen …</td></tr></tbody></table></div>
+          <div class="table-footer"><span id="backup-count">– Einträge</span><span>Backup-Verzeichnis</span></div>
+        </section>
+      </section>
+      <section id="page-system-logs" class="page-view" hidden>
+        <div class="page-heading"><div><div class="eyebrow">DIAGNOSE</div><h1>Systemprotokoll</h1><p>Systemereignisse und technische Meldungen chronologisch einsehen.</p></div><button id="logs-refresh" class="secondary-button" type="button">↻ Aktualisieren</button></div>
+        <div id="logs-notice" class="inline-notice" hidden></div>
+        <section class="panel">
+          <div class="system-toolbar"><input id="logs-search" type="search" placeholder="Protokoll durchsuchen …" aria-label="Protokoll durchsuchen"><select id="logs-level-filter" aria-label="Schweregrad filtern"><option value="">Alle Schweregrade</option><option value="critical">Kritisch</option><option value="warning">Warnung</option><option value="info">Information</option></select><select id="logs-program-filter" aria-label="Programm filtern"><option value="">Alle Programme</option></select></div>
+          <div class="system-log-summary" id="logs-summary"></div>
+          <div class="table-scroll"><table class="data-table"><thead><tr><th>Zeitpunkt</th><th>Stufe</th><th>Programm</th><th>Quelle</th><th>Ereignis</th><th>Meldung</th></tr></thead><tbody id="logs-table-body"><tr><td colspan="6" class="table-empty">Protokoll wird geladen …</td></tr></tbody></table></div>
+          <div class="table-footer"><span id="logs-count">– Einträge</span><span>Neueste Einträge zuerst</span></div>
+        </section>
+      </section>
       <section id="page-placeholder" class="page-view" hidden>
         <div class="page-heading"><div><div class="eyebrow" id="placeholder-eyebrow">ARBEITSBEREICH</div><h1 id="placeholder-title">Bereich</h1><p id="placeholder-description"></p></div></div>
         <section class="panel"><div class="panel-header"><h2>Arbeitsbereich</h2></div><div class="empty-note"><strong>Dieser Bereich wird als Nächstes eingerichtet.</strong><p>Die Navigation ist vorbereitet. Die Funktionen und Datenansichten werden schrittweise ergänzt.</p></div></section>
@@ -126,5 +153,5 @@
   </main>
   <footer class="statusbar"><span class="status-light"></span><span>Angemeldet</span><span class="status-spacer"></span><span>JF Center</span><span>Interner Entwicklerbereich</span></footer>
 </div>
-<script type="module" src="./dashboard.js?v=11"></script>
+<script type="module" src="./dashboard.js?v=12"></script>
 </body></html>
