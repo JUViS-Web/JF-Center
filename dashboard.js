@@ -75,7 +75,7 @@ async function load(){
   showStartupError("Entwicklerverwaltung",e);
  }
  try {
-  const {initTasks}=await import("./tasks.js?v=8");
+  const {initTasks}=await import("./tasks.js?v=9");
   initTasks(supabase,dev,session);
  } catch(e) {
   console.error("Aufgabenverwaltung konnte nicht initialisiert werden:",e);
