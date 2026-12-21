@@ -93,7 +93,7 @@ async function load(){
   showStartupError("Fehlerverwaltung",e);
  }
  try {
-  const {initSupport}=await import("./support.js?v=1");
+  const {initSupport}=await import("./support.js?v=2");
   initSupport(supabase,dev,session);
  } catch(e) {
   console.error("Supportverwaltung konnte nicht initialisiert werden:",e);
