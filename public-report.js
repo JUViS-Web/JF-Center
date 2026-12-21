@@ -33,7 +33,7 @@ form.addEventListener("submit",async e=>{
    report_type:d.report_type,program_id:d.program_id,title:d.title.trim(),
    description:d.description.trim(),reporter_label:d.reporter_label.trim(),
    reporter_email:d.reporter_email.trim(),program_version:d.program_version.trim(),
-   error_code:d.error_code.trim()
+   error_code:d.error_code.trim(),website:d.website,form_age_ms:Date.now()-started
   });
   form.hidden=true;success.hidden=false;
   success.innerHTML='<div class="panel-header"><h2>Meldung erfolgreich übermittelt</h2></div><p>Deine Meldung wurde im JF Center angelegt. Bewahre die folgenden Zugangsdaten auf. Der Zugriffscode wird nur jetzt angezeigt.</p><div class="ticket-detail-grid"><div><small>Ticketnummer</small><strong>#'+safe(payload.ticket_number)+'</strong></div><div><small>Persönlicher Zugriffscode</small><strong style="overflow-wrap:anywhere">'+safe(payload.access_code)+'</strong></div></div><p>Mit diesen Angaben kannst du den Bearbeitungsstand jederzeit abrufen.</p><div class="modal-actions"><a class="primary-button compact-button" href="./track-ticket.html">Ticketstatus verfolgen</a><button class="secondary-button" id="copy-credentials" type="button">Zugangsdaten kopieren</button></div>';
