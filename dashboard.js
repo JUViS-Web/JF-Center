@@ -1,6 +1,7 @@
 import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.90.1/+esm";
 const supabase=createClient("https://qtoggqoxggzcxvkocoap.supabase.co","sb_publishable_fPiwo7_vH1pv1j6UJYuVdQ_Hqi-1IkG",{auth:{persistSession:true,autoRefreshToken:true}});
 import { initDevelopers } from "./developers.js";
+import { initTasks } from "./tasks.js";
 const $=s=>document.querySelector(s);
 let currentRole = null;
 const safe=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -30,6 +31,7 @@ function showPage(id){
  $("#page-overview").hidden=id!=="overview";
  $("#page-programs").hidden=id!=="programs";
  $("#page-developers").hidden=id!=="developers";
+ $("#page-tasks").hidden=id!=="development-tasks";
  $("#page-placeholder").hidden=id==="overview"||id==="programs"||id==="developers";
  if(id!=="overview"&&id!=="programs"&&id!=="developers"){
   $("#placeholder-title").textContent=p[0];$("#placeholder-eyebrow").textContent=p[1];$("#placeholder-description").textContent=p[2];
@@ -62,10 +64,11 @@ async function load(){
  $("#user-email").textContent=dev.email;
  $("#user-role").textContent=({main_admin:"Hauptadministrator",admin:"Administrator",developer:"Entwickler",support:"Support",observer:"Beobachter"})[dev.role]||"Entwickler";
  if(dev.role==="main_admin") initDevelopers(supabase,dev,session);
+ initTasks(supabase,dev,session);
  else { const devButton=document.querySelector("#new-developer-button"); if(devButton) devButton.hidden=true; }
  const specs=[
   ["programs",supabase.from("jfc_programs").select("id",{count:"exact",head:true})],
-  ["tasks",supabase.from("jfc_tasks").select("id",{count:"exact",head:true}).neq("status","Done")],
+  ["tasks",supabase.from("jfc_tasks").select("id",{count:"exact",head:true}).neq("status","done")],
   ["bugs",supabase.from("jfc_bugs").select("id",{count:"exact",head:true}).neq("status","Closed")],
   ["tickets",supabase.from("jfc_support_tickets").select("id",{count:"exact",head:true}).not("status","in",'("Solved","Closed")')]
  ];
