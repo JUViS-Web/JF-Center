@@ -62,7 +62,7 @@ async function submitDeveloper(e){
    msg.textContent="Einladung wurde versendet.";notice("Entwicklerkonto angelegt. Die Einladung wurde versendet.","success");
   }else{
    const status=String(fd.get("status"));
-   const {error:updateError}=await supabase.from("jfc_developers").update({...payload,status,updated_at:new Date().toISOString()}).eq("id",editingId);
+   const {error:updateError}=await supabase.from("jfc_developers").update({first_name:payload.first_name,last_name:payload.last_name,username:payload.username,role:payload.role,status,updated_at:new Date().toISOString()}).eq("id",editingId);
    if(updateError)throw updateError;
    const {error:deleteError}=await supabase.from("jfc_developer_programs").delete().eq("developer_id",editingId);
    if(deleteError)throw deleteError;
