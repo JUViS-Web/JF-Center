@@ -1,7 +1,4 @@
-import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.90.1/+esm";
-const supabaseUrl="https://qtoggqoxggzcxvkocoap.supabase.co";
-const supabaseKey="sb_publishable_fPiwo7_vH1pv1j6UJYuVdQ_Hqi-1IkG";
-const supabase=createClient(supabaseUrl,supabaseKey,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
+let supabase;
 const $=s=>document.querySelector(s);
 const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const roleLabels={main_admin:"Hauptadministrator",admin:"Administrator",developer:"Entwickler",support:"Support",observer:"Beobachter"};
@@ -77,6 +74,7 @@ async function submitDeveloper(e){
  finally{button.disabled=false;button.textContent=modalMode==="create"?"Einladung senden":"Änderungen speichern";}
 }
 export function initDevelopers(client,developer,session){
+ supabase=client;
  currentUserId=session.user.id;
  $("#new-developer-button")?.addEventListener("click",()=>openModal("create"));
  $("#developer-search")?.addEventListener("input",render);
