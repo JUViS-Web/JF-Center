@@ -31,7 +31,8 @@ function showPage(id){
  $("#page-developers").hidden=id!=="developers";
  $("#page-tasks").hidden=id!=="development-tasks";
  $("#page-bugs").hidden=id!=="development-bugs";
- $("#page-placeholder").hidden=id==="overview"||id==="programs"||id==="developers"||id==="development-tasks"||id==="development-bugs";
+ $("#page-releases").hidden=id!=="development-releases";
+ $("#page-placeholder").hidden=id==="overview"||id==="programs"||id==="developers"||id==="development-tasks"||id==="development-bugs"||id==="development-releases";
  if(id!=="overview"&&id!=="programs"&&id!=="developers"){
   $("#placeholder-title").textContent=p[0];$("#placeholder-eyebrow").textContent=p[1];$("#placeholder-description").textContent=p[2];
  }
@@ -88,6 +89,13 @@ async function load(){
  } catch(e) {
   console.error("Fehlerverwaltung konnte nicht initialisiert werden:",e);
   showStartupError("Fehlerverwaltung",e);
+ }
+ try {
+  const {initReleases}=await import("./releases.js?v=1");
+  initReleases(supabase,dev,session);
+ } catch(e) {
+  console.error("Versions- und Releaseverwaltung konnte nicht initialisiert werden:",e);
+  showStartupError("Versions- und Releaseverwaltung",e);
  }
  const specs=[
   ["programs",supabase.from("jfc_programs").select("id",{count:"exact",head:true})],
