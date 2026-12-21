@@ -32,7 +32,7 @@ function showPage(id){
  $("#page-programs").hidden=id!=="programs";
  $("#page-developers").hidden=id!=="developers";
  $("#page-tasks").hidden=id!=="development-tasks";
- $("#page-placeholder").hidden=id==="overview"||id==="programs"||id==="developers";
+ $("#page-placeholder").hidden=id==="overview"||id==="programs"||id==="developers"||id==="development-tasks";
  if(id!=="overview"&&id!=="programs"&&id!=="developers"){
   $("#placeholder-title").textContent=p[0];$("#placeholder-eyebrow").textContent=p[1];$("#placeholder-description").textContent=p[2];
  }
