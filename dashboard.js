@@ -63,9 +63,11 @@ async function load(){
  currentRole=dev.role;
  $("#user-email").textContent=dev.email;
  $("#user-role").textContent=({main_admin:"Hauptadministrator",admin:"Administrator",developer:"Entwickler",support:"Support",observer:"Beobachter"})[dev.role]||"Entwickler";
- if(dev.role==="main_admin") initDevelopers(supabase,dev,session);
+ if(dev.role==="main_admin") {
+  initDevelopers(supabase,dev,session);
+ }
  initTasks(supabase,dev,session);
- else { const devButton=document.querySelector("#new-developer-button"); if(devButton) devButton.hidden=true; }
+ if(dev.role!=="main_admin") { const devButton=document.querySelector("#new-developer-button"); if(devButton) devButton.hidden=true; }
  const specs=[
   ["programs",supabase.from("jfc_programs").select("id",{count:"exact",head:true})],
   ["tasks",supabase.from("jfc_tasks").select("id",{count:"exact",head:true}).neq("status","done")],
