@@ -50,6 +50,21 @@
         <div class="page-heading"><div><div class="eyebrow">JF SOFTWAREFAMILIE</div><h1>Programme</h1><p>Registrierte Anwendungen und ihre aktuellen Entwicklungsstände.</p></div></div>
         <section class="panel"><div class="panel-header"><h2>Programmverzeichnis</h2></div><div id="program-list-full" class="program-list"><p class="empty-note">Programme werden geladen …</p></div></section>
       </section>
+      <section id="page-tasks" class="page-view" hidden>
+        <div class="page-heading"><div><div class="eyebrow">ENTWICKLUNGSPLANUNG</div><h1>Aufgaben</h1><p>Aufgaben, Zuständigkeiten und Arbeitsschritte zentral verwalten.</p></div><button id="new-task-button" class="primary-button compact-button" type="button">＋ Aufgabe erstellen</button></div>
+        <div id="task-notice" class="inline-notice" hidden></div>
+        <section class="panel">
+          <div class="task-toolbar">
+            <input id="task-search" type="search" placeholder="Aufgaben suchen …" aria-label="Aufgaben suchen">
+            <select id="task-program-filter" aria-label="Programm filtern"><option value="">Alle Programme</option></select>
+            <select id="task-status-filter" aria-label="Status filtern"><option value="">Alle Status</option><option value="open">Offen</option><option value="in_progress">In Bearbeitung</option><option value="waiting">Wartend</option><option value="review">Prüfung</option><option value="done">Erledigt</option></select>
+            <select id="task-priority-filter" aria-label="Priorität filtern"><option value="">Alle Prioritäten</option><option value="critical">Kritisch</option><option value="high">Hoch</option><option value="medium">Mittel</option><option value="low">Niedrig</option></select>
+          </div>
+          <div class="task-summary" id="task-summary"></div>
+          <div class="table-scroll"><table class="data-table task-table"><thead><tr><th>Aufgabe</th><th>Programm</th><th>Zuständig</th><th>Priorität</th><th>Status</th><th>Fällig am</th><th></th></tr></thead><tbody id="task-table-body"><tr><td colspan="7" class="table-empty">Aufgaben werden geladen …</td></tr></tbody></table></div>
+          <div class="table-footer"><span id="task-count">– Aufgaben</span><span>Hauptaufgaben und Unteraufgaben</span></div>
+        </section>
+      </section>
       <section id="page-developers" class="page-view" hidden>
         <div class="page-heading"><div><div class="eyebrow">BENUTZERVERWALTUNG</div><h1>Entwickler</h1><p>Entwicklerkonten, Rollen und Programmzuweisungen verwalten.</p></div><button id="new-developer-button" class="primary-button compact-button" type="button">＋ Entwickler anlegen</button></div>
         <section class="panel">
