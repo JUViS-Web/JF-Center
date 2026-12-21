@@ -63,7 +63,7 @@ export function initTasks(supabase, developer, session) {
       e.preventDefault(); const data=Object.fromEntries(new FormData(form).entries());
       const payload={title:data.title.trim(),program_id:data.program_id,parent_task_id:data.parent_task_id||null,description:data.description.trim()||null,assigned_developer_id:data.assigned_developer_id||null,priority:data.priority,status:data.status,due_at:data.due_at?new Date(data.due_at).toISOString():null,updated_at:new Date().toISOString()};
       const button=form.querySelector('[type="submit"]');button.disabled=true;button.textContent="Speichert …";
-      const result=task?await supabase.from("jfc_tasks").update(payload).eq("id",task.id):await supabase.from("jfc_tasks").insert({...payload,created_by:session.user.id});
+      const result=task?await supabase.from("jfc_tasks").update(payload).eq("id",task.id):await supabase.from("jfc_tasks").insert({...payload,created_by:developer.id});
       if(result.error){notice("Speichern fehlgeschlagen: "+result.error.message,"error");button.disabled=false;button.textContent="Erneut versuchen";return;}
       close();notice(task?"Aufgabe wurde aktualisiert.":"Aufgabe wurde angelegt.","success");await load();
     });
