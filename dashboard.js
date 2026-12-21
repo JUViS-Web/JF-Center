@@ -82,6 +82,13 @@ async function load(){
   console.error("Aufgabenverwaltung konnte nicht initialisiert werden:",e);
   showStartupError("Aufgabenverwaltung",e);
  }
+ try {
+  const {initBugs}=await import("./bugs.js?v=1");
+  initBugs(supabase,dev,session);
+ } catch(e) {
+  console.error("Fehlerverwaltung konnte nicht initialisiert werden:",e);
+  showStartupError("Fehlerverwaltung",e);
+ }
  const specs=[
   ["programs",supabase.from("jfc_programs").select("id",{count:"exact",head:true})],
   ["tasks",supabase.from("jfc_tasks").select("id",{count:"exact",head:true}).neq("status","done")],
