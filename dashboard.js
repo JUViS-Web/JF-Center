@@ -64,7 +64,7 @@ async function load(){
  $("#dashboard-content").hidden=false;
  try {
   if(dev.role==="main_admin") {
-   const {initDevelopers}=await import("./developers.js");
+   const {initDevelopers}=await import("./developers.js?v=8");
    initDevelopers(supabase,dev,session);
   } else {
    const devButton=document.querySelector("#new-developer-button");
@@ -75,7 +75,7 @@ async function load(){
   showStartupError("Entwicklerverwaltung",e);
  }
  try {
-  const {initTasks}=await import("./tasks.js");
+  const {initTasks}=await import("./tasks.js?v=8");
   initTasks(supabase,dev,session);
  } catch(e) {
   console.error("Aufgabenverwaltung konnte nicht initialisiert werden:",e);
