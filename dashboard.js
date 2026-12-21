@@ -29,8 +29,9 @@ function showPage(id){
  const p=pages[id]||pages.overview;
  $("#page-overview").hidden=id!=="overview";
  $("#page-programs").hidden=id!=="programs";
- $("#page-placeholder").hidden=id==="overview"||id==="programs";
- if(id!=="overview"&&id!=="programs"){
+ $("#page-developers").hidden=id!=="developers";
+ $("#page-placeholder").hidden=id==="overview"||id==="programs"||id==="developers";
+ if(id!=="overview"&&id!=="programs"&&id!=="developers"){
   $("#placeholder-title").textContent=p[0];$("#placeholder-eyebrow").textContent=p[1];$("#placeholder-description").textContent=p[2];
  }
  $("#breadcrumb").textContent=p[0];
@@ -38,7 +39,7 @@ function showPage(id){
 }
 function renderRibbon(tab){
  const groups={start:"Allgemein",programs:"Programmverwaltung",development:"Entwicklungsverwaltung",support:"Supportverwaltung",system:"Systemwerkzeuge",file:"Datei"};
- const items=nav[tab].items;
+ const items=nav[tab].items.filter(([id])=>id!=="developers"||currentRole==="main_admin");
  $("#ribbon").innerHTML='<div class="ribbon-group">'+items.map(([id,label,symbol])=>'<button type="button" class="ribbon-button '+(id==="developers"||id.includes("bugs")?"accent":"")+'" data-page="'+id+'"><span class="ribbon-symbol">'+symbol+'</span><span>'+label+'</span></button>').join("")+'<small>'+groups[tab]+'</small></div>';
 }
 document.querySelectorAll("[data-tab]").forEach(b=>b.addEventListener("click",()=>{
@@ -57,9 +58,12 @@ async function load(){
  if(authError||!session){location.replace("./index.html");return;}
  const {data:dev,error:devError}=await supabase.from("jfc_developers").select("first_name,last_name,username,email,role,status").eq("auth_user_id",session.user.id).maybeSingle();
  if(devError||!dev||dev.status!=="active"){await supabase.auth.signOut();location.replace("./index.html");return;}
- currentRole=dev.role;\n $("#user-email").textContent=dev.email;
+ currentRole=dev.role;
+ $("#user-email").textContent=dev.email;
  $("#user-role").textContent=({main_admin:"Hauptadministrator",admin:"Administrator",developer:"Entwickler",support:"Support",observer:"Beobachter"})[dev.role]||"Entwickler";
- if(dev.role==="main_admin") initDevelopers(supabase,dev,session);\n else { const devButton=document.querySelector("#new-developer-button"); if(devButton) devButton.hidden=true; }\n const specs=[
+ if(dev.role==="main_admin") initDevelopers(supabase,dev,session);
+ else { const devButton=document.querySelector("#new-developer-button"); if(devButton) devButton.hidden=true; }
+ const specs=[
   ["programs",supabase.from("jfc_programs").select("id",{count:"exact",head:true})],
   ["tasks",supabase.from("jfc_tasks").select("id",{count:"exact",head:true}).neq("status","Done")],
   ["bugs",supabase.from("jfc_bugs").select("id",{count:"exact",head:true}).neq("status","Closed")],
