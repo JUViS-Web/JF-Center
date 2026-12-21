@@ -94,6 +94,22 @@
           <div class="table-footer"><span id="release-count">– Releases</span><span>Versionshistorie aller Programme</span></div>
         </section>
       </section>
+      <section id="page-support" class="page-view" hidden>
+        <div class="page-heading"><div><div class="eyebrow">SUPPORTVERWALTUNG</div><h1>Supporttickets</h1><p>Supportanfragen und technische Meldungen zentral bearbeiten.</p></div><button id="new-ticket-button" class="primary-button compact-button" type="button">＋ Ticket anlegen</button></div>
+        <div id="ticket-notice" class="inline-notice" hidden></div>
+        <section class="panel">
+          <div class="ticket-toolbar">
+            <input id="ticket-search" type="search" placeholder="Ticketnummer, Titel oder Meldender …" aria-label="Tickets suchen">
+            <select id="ticket-program-filter" aria-label="Programm filtern"><option value="">Alle Programme</option></select>
+            <select id="ticket-status-filter" aria-label="Status filtern"><option value="">Alle Status</option><option value="received">Eingegangen</option><option value="open">Offen</option><option value="in_progress">In Bearbeitung</option><option value="waiting">Wartet auf Rückmeldung</option><option value="solved">Gelöst</option><option value="closed">Geschlossen</option></select>
+            <select id="ticket-priority-filter" aria-label="Priorität filtern"><option value="">Alle Prioritäten</option><option value="critical">Kritisch</option><option value="high">Hoch</option><option value="medium">Mittel</option><option value="low">Niedrig</option></select>
+            <select id="ticket-source-filter" aria-label="Quelle filtern"><option value="">Alle Quellen</option><option value="user">Supportanfrage</option><option value="system">Systemmeldung</option></select>
+          </div>
+          <div class="ticket-summary" id="ticket-summary"></div>
+          <div class="table-scroll"><table class="data-table"><thead><tr><th>Ticket</th><th>Programm</th><th>Quelle</th><th>Priorität</th><th>Status</th><th>Zuständig</th><th>Eingang</th><th></th></tr></thead><tbody id="ticket-table-body"><tr><td colspan="8" class="table-empty">Tickets werden geladen …</td></tr></tbody></table></div>
+          <div class="table-footer"><span id="ticket-count">– Tickets</span><span>Interne Supportverwaltung</span></div>
+        </section>
+      </section>
       <section id="page-developers" class="page-view" hidden>
         <div class="page-heading"><div><div class="eyebrow">BENUTZERVERWALTUNG</div><h1>Entwickler</h1><p>Entwicklerkonten, Rollen und Programmzuweisungen verwalten.</p></div><button id="new-developer-button" class="primary-button compact-button" type="button">＋ Entwickler anlegen</button></div>
         <section class="panel">
