@@ -38,8 +38,15 @@ function closeModal(){document.querySelector("#developer-modal")?.remove();editi
 function openModal(mode,developer=null){
  modalMode=mode;editingId=developer?.id||null;
  const selected=(developer?.programs||[]).map(p=>p.id);
+ const isSelf=mode==="edit"&&developer?.auth_user_id===currentUserId;
+ const roleField=mode==="edit"&&!isSelf
+  ? '<label>Rolle<select name="role">'+["admin","developer","support","observer"].map(r=>'<option value="'+r+'" '+((developer?.role||"developer")===r?"selected":"")+'>'+roleLabels[r]+'</option>').join("")+'</select></label>'
+  : (mode==="edit"?'<label>Rolle<input value="Hauptadministrator (geschützt)" disabled></label>':'<label>Rolle<select name="role">'+["admin","developer","support","observer"].map(r=>'<option value="'+r+'" '+(r==="developer"?"selected":"")+'>'+roleLabels[r]+'</option>').join("")+'</select></label>');
+ const statusField=mode==="edit"&&!isSelf
+  ? '<label>Status<select name="status">'+["active","blocked","disabled","archived"].map(s=>'<option value="'+s+'" '+(developer.status===s?"selected":"")+'>'+statusLabels[s]+'</option>').join("")+'</select></label>'
+  : (mode==="edit"?'<label>Status<input value="Aktiv (geschützt)" disabled></label>':'');
  const modal=document.createElement("div");modal.id="developer-modal";modal.className="modal-backdrop";
- modal.innerHTML='<section class="developer-modal" role="dialog" aria-modal="true" aria-labelledby="developer-modal-title"><header class="modal-heading"><div><div class="eyebrow">ENTWICKLERKONTO</div><h2 id="developer-modal-title">'+(mode==="create"?"Neuen Entwickler anlegen":"Entwickler bearbeiten")+'</h2></div><button type="button" class="modal-close" aria-label="Schließen">×</button></header><form id="developer-form"><div class="modal-fields"><label>Vorname<input name="first_name" required maxlength="80" value="'+esc(developer?.first_name||"")+'"></label><label>Nachname<input name="last_name" required maxlength="80" value="'+esc(developer?.last_name||"")+'"></label><label>Benutzername<input name="username" maxlength="40" value="'+esc(developer?.username||"")+'" placeholder="Optional"></label><label>E-Mail-Adresse<input name="email" type="email" required '+(mode==="edit"?"disabled":"")+' value="'+esc(developer?.email||"")+'"></label><label>Rolle<select name="role">'+["admin","developer","support","observer"].map(r=>'<option value="'+r+'" '+((developer?.role||"developer")===r?"selected":"")+'>'+roleLabels[r]+'</option>').join("")+'</select></label>'+(mode==="edit"?'<label>Status<select name="status">'+["active","blocked","disabled","archived"].map(s=>'<option value="'+s+'" '+(developer.status===s?"selected":"")+'>'+statusLabels[s]+'</option>').join("")+'</select></label>':'')+'</div><div class="modal-section-title">Programmzuweisungen</div>'+programChecks(selected)+'<p class="modal-hint">'+(mode==="create"?"Der Entwickler erhält eine Einladungs-E-Mail und legt darüber sein eigenes Passwort fest.":"Die Änderungen werden direkt im Entwicklerprofil gespeichert.")+'</p><div class="modal-actions"><button type="button" class="secondary-button" data-cancel>Abbrechen</button><button type="submit" class="primary-button compact-button">'+(mode==="create"?"Einladung senden":"Änderungen speichern")+'</button></div><p id="developer-form-message" class="form-message"></p></form></section>';
+ modal.innerHTML='<section class="developer-modal" role="dialog" aria-modal="true" aria-labelledby="developer-modal-title"><header class="modal-heading"><div><div class="eyebrow">ENTWICKLERKONTO</div><h2 id="developer-modal-title">'+(mode==="create"?"Neuen Entwickler anlegen":"Entwickler bearbeiten")+'</h2></div><button type="button" class="modal-close" aria-label="Schließen">×</button></header><form id="developer-form"><div class="modal-fields"><label>Vorname<input name="first_name" required maxlength="80" value="'+esc(developer?.first_name||"")+'"></label><label>Nachname<input name="last_name" required maxlength="80" value="'+esc(developer?.last_name||"")+'"></label><label>Benutzername<input name="username" maxlength="40" value="'+esc(developer?.username||"")+'" placeholder="Optional"></label><label>E-Mail-Adresse<input name="email" type="email" required '+(mode==="edit"?"disabled":"")+' value="'+esc(developer?.email||"")+'"></label>'+roleField+statusField+'</div><div class="modal-section-title">Programmzuweisungen</div>'+programChecks(selected)+'<p class="modal-hint">'+(mode==="create"?"Der Entwickler erhält eine Einladungs-E-Mail und legt darüber sein eigenes Passwort fest.":(isSelf?"Du kannst deine Profildaten und Programmzuweisungen bearbeiten. Hauptadministrator-Rolle und Kontostatus bleiben geschützt.":"Die Änderungen werden direkt im Entwicklerprofil gespeichert."))+'</p><div class="modal-actions"><button type="button" class="secondary-button" data-cancel>Abbrechen</button><button type="submit" class="primary-button compact-button">'+(mode==="create"?"Einladung senden":"Änderungen speichern")+'</button></div><p id="developer-form-message" class="form-message"></p></form></section>';
  document.body.append(modal);
  modal.querySelector(".modal-close").addEventListener("click",closeModal);
  modal.querySelector("[data-cancel]").addEventListener("click",closeModal);
@@ -50,7 +57,9 @@ async function submitDeveloper(e){
  e.preventDefault();
  const form=e.currentTarget,button=form.querySelector('button[type="submit"]'),msg=$("#developer-form-message");
  const fd=new FormData(form),program_ids=[...form.querySelectorAll('input[name="program_ids"]:checked')].map(x=>x.value);
- const payload={first_name:String(fd.get("first_name")||"").trim(),last_name:String(fd.get("last_name")||"").trim(),username:String(fd.get("username")||"").trim()||null,role:String(fd.get("role")),program_ids};
+ const editing=modalMode==="edit"?developers.find(d=>d.id===editingId):null;
+ const isSelf=!!editing&&editing.auth_user_id===currentUserId;
+ const payload={first_name:String(fd.get("first_name")||"").trim(),last_name:String(fd.get("last_name")||"").trim(),username:String(fd.get("username")||"").trim()||null,role:String(fd.get("role")||editing?.role||"developer"),program_ids};
  button.disabled=true;button.textContent="Speichern …";msg.textContent="Änderungen werden verarbeitet …";
  try{
   if(modalMode==="create"){
@@ -61,13 +70,15 @@ async function submitDeveloper(e){
    if(data?.error)throw new Error(data.error);
    msg.textContent="Einladung wurde versendet.";notice("Entwicklerkonto angelegt. Die Einladung wurde versendet.","success");
   }else{
-   const status=String(fd.get("status"));
-   const {error:updateError}=await supabase.from("jfc_developers").update({first_name:payload.first_name,last_name:payload.last_name,username:payload.username,role:payload.role,status,updated_at:new Date().toISOString()}).eq("id",editingId);
+   const status=String(fd.get("status")||editing.status);
+   const changes={first_name:payload.first_name,last_name:payload.last_name,username:payload.username,updated_at:new Date().toISOString()};
+   if(!isSelf){changes.role=payload.role;changes.status=status;}
+   const {error:updateError}=await supabase.from("jfc_developers").update(changes).eq("id",editingId);
    if(updateError)throw updateError;
    const {error:deleteError}=await supabase.from("jfc_developer_programs").delete().eq("developer_id",editingId);
    if(deleteError)throw deleteError;
    if(program_ids.length){const {error:insertError}=await supabase.from("jfc_developer_programs").insert(program_ids.map(program_id=>({developer_id:editingId,program_id})));if(insertError)throw insertError;}
-   notice("Entwicklerprofil wurde aktualisiert.","success");
+   notice(isSelf?"Dein Profil und deine Programmzuweisungen wurden aktualisiert.":"Entwicklerprofil wurde aktualisiert.","success");
   }
   await loadDevelopers();closeModal();
  }catch(error){console.error(error);msg.textContent=error.message||"Speichern fehlgeschlagen.";msg.dataset.type="error";}
