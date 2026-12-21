@@ -30,7 +30,8 @@ function showPage(id){
  $("#page-programs").hidden=id!=="programs";
  $("#page-developers").hidden=id!=="developers";
  $("#page-tasks").hidden=id!=="development-tasks";
- $("#page-placeholder").hidden=id==="overview"||id==="programs"||id==="developers"||id==="development-tasks";
+ $("#page-bugs").hidden=id!=="development-bugs";
+ $("#page-placeholder").hidden=id==="overview"||id==="programs"||id==="developers"||id==="development-tasks"||id==="development-bugs";
  if(id!=="overview"&&id!=="programs"&&id!=="developers"){
   $("#placeholder-title").textContent=p[0];$("#placeholder-eyebrow").textContent=p[1];$("#placeholder-description").textContent=p[2];
  }
@@ -56,7 +57,7 @@ document.addEventListener("click",e=>{
 async function load(){
  const {data:{session},error:authError}=await supabase.auth.getSession();
  if(authError||!session){location.replace("./index.html");return;}
- const {data:dev,error:devError}=await supabase.from("jfc_developers").select("first_name,last_name,username,email,role,status").eq("auth_user_id",session.user.id).maybeSingle();
+ const {data:dev,error:devError}=await supabase.from("jfc_developers").select("id,first_name,last_name,username,email,role,status").eq("auth_user_id",session.user.id).maybeSingle();
  if(devError||!dev||dev.status!=="active"){await supabase.auth.signOut();location.replace("./index.html");return;}
  currentRole=dev.role;
  $("#user-email").textContent=dev.email;
@@ -84,7 +85,7 @@ async function load(){
  const specs=[
   ["programs",supabase.from("jfc_programs").select("id",{count:"exact",head:true})],
   ["tasks",supabase.from("jfc_tasks").select("id",{count:"exact",head:true}).neq("status","done")],
-  ["bugs",supabase.from("jfc_bugs").select("id",{count:"exact",head:true}).neq("status","Closed")],
+  ["bugs",supabase.from("jfc_bugs").select("id",{count:"exact",head:true}).neq("status","closed")],
   ["tickets",supabase.from("jfc_support_tickets").select("id",{count:"exact",head:true}).not("status","in",'("Solved","Closed")')]
  ];
  await Promise.all(specs.map(async([key,q])=>{const {count,error}=await q;$('[data-count="'+key+'"]').textContent=error?"—":count??0;}));
