@@ -74,7 +74,7 @@
 .task-summary{display:flex;flex-wrap:wrap;gap:15px;padding:8px 11px;border-bottom:1px solid #e0e6ec;background:#fbfcfd;color:#748396;font-size:10px}
 .task-summary strong{color:#405a77;font-weight:700}
 .task-table td{height:46px}.task-title-cell{display:flex;align-items:center;gap:6px;min-width:210px}
-.task-indent{display:inline-block;flex:0 0 auto;width:calc(var(--depth,0)*17px)}
+.task-indent{display:inline-block;flex:0 0 auto;width:0}
 .task-tree-mark{width:14px;color:#8a9bad;font-size:12px}
 .task-title-copy{min-width:0;display:flex;flex-direction:column;gap:3px}
 .task-title-copy strong{color:#354b63;font-size:11px;white-space:normal}
