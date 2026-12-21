@@ -179,3 +179,37 @@
 .ticket-credentials strong{color:#304a67;font-size:18px}.ticket-credentials code{overflow-wrap:anywhere;color:#304a67;font-size:11px}
 .ticket-credentials a{color:#416f9f}
 @media(max-width:650px){.ticket-form-grid{grid-template-columns:1fr}.ticket-form-grid .wide{grid-column:auto}.ticket-toolbar{align-items:stretch;flex-direction:column}.ticket-toolbar input,.ticket-toolbar select{width:100%}.ticket-detail-grid{grid-template-columns:1fr 1fr}}
+
+/* Systemverwaltung */
+.system-status-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0 0 11px}
+.system-status-card{min-height:62px;display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid #b8c5d2;background:#fbfcfd}
+.system-status-card>div{display:flex;min-width:0;flex:1;flex-direction:column;gap:4px}
+.system-status-card strong{color:#354e69;font-size:11px;font-weight:650}
+.system-status-card small{overflow-wrap:anywhere;color:#7a8998;font-size:10px}
+.system-status-dot{width:9px;height:9px;flex:0 0 9px;border-radius:50%;background:#a4b0bb}
+.system-status-dot.ok{background:#4b9b69}.system-status-dot.error{background:#bd5147}.system-status-dot.pending{background:#c59a43}
+.system-state{color:#718195;font-size:9px;font-weight:700;text-transform:uppercase}
+.system-muted,.system-footnote{color:#8190a0;font-size:10px}
+.system-footnote{margin:8px 2px 12px;line-height:1.5}
+.system-pill{display:inline-block;padding:4px 7px;border:1px solid #cbd4dd;background:#f0f3f6;color:#617286;font-size:9px}
+.system-note{margin:0 0 10px;padding:10px 12px;border:1px solid #d8caa6;background:#faf5e8;color:#826a37;font-size:11px;line-height:1.5}
+.system-toolbar{display:flex;flex-wrap:wrap;gap:8px;padding:9px 10px;border-bottom:1px solid #d5dde5;background:#f7f9fb}
+.system-toolbar input,.system-toolbar select,.backup-row-status,.backup-row-reference{height:32px;padding:0 8px;border:1px solid #bdc9d5;border-radius:2px;background:#fff;color:#33485e;font-size:11px}
+.system-toolbar input{min-width:190px;flex:1}
+.backup-row-reference{min-width:160px;width:100%}.backup-row-status{min-width:120px}
+.backup-create-panel{margin-bottom:10px}
+.system-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:12px}
+.system-form label{display:flex;flex-direction:column;gap:5px;color:#50657b;font-size:11px;font-weight:600}
+.system-form input,.system-form select{height:34px;padding:0 9px;border:1px solid #bdc9d5;border-radius:2px;background:#fff;color:#30465d;font-size:11px}
+.system-form-actions{display:flex;align-items:end}
+.system-form-actions .primary-button{margin:0}
+.system-form .system-footnote{grid-column:1/-1;margin:0}
+.system-log-summary{display:flex;flex-wrap:wrap;gap:18px;padding:8px 11px;border-bottom:1px solid #e0e6ec;background:#fbfcfd;color:#748396;font-size:10px}
+.system-log-summary strong{color:#405a77}
+.log-level{display:inline-block;padding:4px 7px;border:1px solid #cbd4dd;background:#f0f3f6;color:#617286;font-size:9px}
+.log-info{border-color:#c5d4e4;background:#edf3f9;color:#4e6d91}
+.log-warning{border-color:#ead6a8;background:#fbf4df;color:#8b6a25}
+.log-critical{border-color:#e4b7b0;background:#fbefed;color:#a33f35}
+.log-message{max-width:420px;white-space:normal!important;line-height:1.45}
+@media(max-width:850px){.system-status-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.system-status-grid{grid-template-columns:1fr}.system-form{grid-template-columns:1fr}.system-form .system-footnote{grid-column:auto}.system-toolbar{align-items:stretch;flex-direction:column}.system-toolbar input{min-width:0;width:100%}.system-log-summary{gap:9px 14px}}
