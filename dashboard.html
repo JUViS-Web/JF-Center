@@ -50,6 +50,14 @@
         <div class="page-heading"><div><div class="eyebrow">JF SOFTWAREFAMILIE</div><h1>Programme</h1><p>Registrierte Anwendungen und ihre aktuellen Entwicklungsstände.</p></div></div>
         <section class="panel"><div class="panel-header"><h2>Programmverzeichnis</h2></div><div id="program-list-full" class="program-list"><p class="empty-note">Programme werden geladen …</p></div></section>
       </section>
+      <section id="page-developers" class="page-view" hidden>
+        <div class="page-heading"><div><div class="eyebrow">BENUTZERVERWALTUNG</div><h1>Entwickler</h1><p>Entwicklerkonten, Rollen und Programmzuweisungen verwalten.</p></div><button id="new-developer-button" class="primary-button compact-button" type="button">＋ Entwickler anlegen</button></div>
+        <section class="panel">
+          <div class="developer-toolbar"><input id="developer-search" type="search" placeholder="Entwickler suchen …" aria-label="Entwickler suchen"><select id="developer-filter" aria-label="Status filtern"><option value="">Alle Status</option><option value="active">Aktiv</option><option value="blocked">Gesperrt</option><option value="disabled">Deaktiviert</option><option value="archived">Archiviert</option></select></div>
+          <div class="table-scroll"><table class="data-table"><thead><tr><th>Entwickler</th><th>Benutzername</th><th>E-Mail</th><th>Rolle</th><th>Status</th><th>Programme</th><th></th></tr></thead><tbody id="developer-table-body"><tr><td colspan="7" class="table-empty">Entwickler werden geladen …</td></tr></tbody></table></div>
+          <div class="table-footer"><span id="developer-count">– Entwickler</span><span>Verwaltung durch Hauptadministrator</span></div>
+        </section>
+      </section>
       <section id="page-placeholder" class="page-view" hidden>
         <div class="page-heading"><div><div class="eyebrow" id="placeholder-eyebrow">ARBEITSBEREICH</div><h1 id="placeholder-title">Bereich</h1><p id="placeholder-description"></p></div></div>
         <section class="panel"><div class="panel-header"><h2>Arbeitsbereich</h2></div><div class="empty-note"><strong>Dieser Bereich wird als Nächstes eingerichtet.</strong><p>Die Navigation ist vorbereitet. Die Funktionen und Datenansichten werden schrittweise ergänzt.</p></div></section>
