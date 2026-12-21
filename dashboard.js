@@ -110,7 +110,7 @@ async function load(){
   ["programs",supabase.from("jfc_programs").select("id",{count:"exact",head:true})],
   ["tasks",supabase.from("jfc_tasks").select("id",{count:"exact",head:true}).neq("status","done")],
   ["bugs",supabase.from("jfc_bugs").select("id",{count:"exact",head:true}).neq("status","closed")],
-  ["tickets",supabase.from("jfc_support_tickets").select("id",{count:"exact",head:true}).not("status","in",'("Solved","Closed")')]
+  ["tickets",supabase.from("jfc_support_tickets").select("id",{count:"exact",head:true}).not("status","in",'("solved","closed")')]
  ];
  await Promise.all(specs.map(async([key,q])=>{const {count,error}=await q;$('[data-count="'+key+'"]').textContent=error?"—":count??0;}));
  const {data:programs,error}=await supabase.from("jfc_programs").select("name,slug,status,description").order("name");
