@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#171b22"><title>JF Center – Meldung einreichen</title>
+<link rel="manifest" href="./manifest.json"><link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+<div class="app-shell">
+<header class="titlebar"><div class="titlebar-brand"><span class="brand-mark">JF</span><strong>JF CENTER</strong><span class="title-context">SUPPORTPORTAL</span></div><div class="titlebar-right"><span>Meldestelle</span></div></header>
+<main class="workspace" style="max-width:980px;width:100%;margin:0 auto">
+<div class="page-heading"><div><div class="eyebrow">ÖFFENTLICHE MELDESTELLE</div><h1>Anfrage oder Problem melden</h1><p>Du benötigst kein JF-Center-Konto. Deine Meldung wird direkt an das Entwicklungsteam übermittelt.</p></div></div>
+<div id="report-notice" class="inline-notice" hidden></div>
+<section class="panel">
+<div class="panel-header"><h2>Neue Meldung</h2></div>
+<form id="report-form">
+<div class="ticket-form-grid">
+<label>Meldungsart<select name="report_type" required><option value="support">Supportanfrage</option><option value="bug">Technischen Fehler melden</option></select></label>
+<label>Betroffenes Programm<select name="program_id" id="report-program" required><option value="">Programme werden geladen …</option></select></label>
+<label class="wide">Betreff<input name="title" maxlength="180" required placeholder="Kurze Zusammenfassung"></label>
+<label>Name / Organisation<input name="reporter_label" maxlength="120" placeholder="Optional"></label>
+<label>E-Mail-Adresse<input name="reporter_email" type="email" maxlength="254" required placeholder="name@beispiel.de"></label>
+<label>Programmversion<input name="program_version" maxlength="60" placeholder="Falls bekannt"></label>
+<label>Fehlercode<input name="error_code" maxlength="120" placeholder="Falls angezeigt"></label>
+<label class="wide">Beschreibung<textarea name="description" rows="6" maxlength="8000" required placeholder="Was ist passiert? Was hast du erwartet? Welche Schritte führen zum Problem?"></textarea></label>
+</div>
+<label class="ticket-internal-toggle"><input type="checkbox" name="privacy" required> Ich bin damit einverstanden, dass meine Angaben zur Bearbeitung dieser Meldung verarbeitet werden.</label>
+<div style="position:absolute;left:-10000px" aria-hidden="true"><label>Bitte leer lassen<input name="website" tabindex="-1" autocomplete="off"></label></div>
+<input type="hidden" name="form_started" id="form-started">
+<div class="modal-actions"><button class="primary-button compact-button" type="submit">Meldung absenden</button></div>
+</form>
+</section>
+<section id="report-success" class="panel" hidden></section>
+<div class="workspace-heading"><a href="./track-ticket.html" style="color:#42648b">Bereits eingereichte Meldung verfolgen</a></div>
+</main></div>
+<script type="module" src="./public-report.js?v=1"></script>
+</body></html>
