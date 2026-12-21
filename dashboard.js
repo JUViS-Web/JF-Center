@@ -19,6 +19,7 @@ const pages={
  "development-bugs":["Fehlerverwaltung","QUALITÄTSSICHERUNG","Gemeldete Fehler erfassen, priorisieren und nachverfolgen."],
  "development-releases":["Versionen & Releases","VERÖFFENTLICHUNGEN","Versionen, Änderungen und Freigaben verwalten."],
  "support-tickets":["Supporttickets","SUPPORT","Anfragen aus den JF Anwendungen bearbeiten."],
+ "support-tickets":["Supporttickets","SUPPORT","Anfragen aus den JF Anwendungen bearbeiten."],
  "system-monitoring":["Systemüberwachung","SYSTEMBETRIEB","Verfügbarkeit, Schnittstellen und technische Ereignisse überwachen."],
  "system-backups":["Backups","DATENSICHERUNG","Sicherungen und Wiederherstellungen verwalten."],
  "system-logs":["Systemprotokoll","DIAGNOSE","Technische Ereignisse und Systemmeldungen einsehen."],
@@ -32,7 +33,8 @@ function showPage(id){
  $("#page-tasks").hidden=id!=="development-tasks";
  $("#page-bugs").hidden=id!=="development-bugs";
  $("#page-releases").hidden=id!=="development-releases";
- $("#page-placeholder").hidden=id==="overview"||id==="programs"||id==="developers"||id==="development-tasks"||id==="development-bugs"||id==="development-releases";
+ $("#page-support").hidden=id!=="support-tickets";
+ $("#page-placeholder").hidden=id==="overview"||id==="programs"||id==="developers"||id==="development-tasks"||id==="development-bugs"||id==="development-releases"||id==="support-tickets";
  if(id!=="overview"&&id!=="programs"&&id!=="developers"){
   $("#placeholder-title").textContent=p[0];$("#placeholder-eyebrow").textContent=p[1];$("#placeholder-description").textContent=p[2];
  }
@@ -89,6 +91,13 @@ async function load(){
  } catch(e) {
   console.error("Fehlerverwaltung konnte nicht initialisiert werden:",e);
   showStartupError("Fehlerverwaltung",e);
+ }
+ try {
+  const {initSupport}=await import("./support.js?v=1");
+  initSupport(supabase,dev,session);
+ } catch(e) {
+  console.error("Supportverwaltung konnte nicht initialisiert werden:",e);
+  showStartupError("Supportverwaltung",e);
  }
  try {
   const {initReleases}=await import("./releases.js?v=1");
