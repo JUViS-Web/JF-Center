@@ -97,3 +97,23 @@
 .task-modal .modal-actions{padding-bottom:15px}
 .task-readonly{color:#83909d;font-size:10px}
 @media(max-width:650px){.task-form-grid{grid-template-columns:1fr}.task-form-grid .wide{grid-column:auto}.task-toolbar{align-items:stretch;flex-direction:column}.task-toolbar input,.task-toolbar select{width:100%}}
+
+/* Fehlerverwaltung */
+.bug-toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:9px 10px;border-bottom:1px solid #d5dde5;background:#f7f9fb}
+.bug-toolbar input,.bug-toolbar select{height:33px;border:1px solid #bdc9d5;border-radius:2px;background:#fff;color:#33485e;padding:0 9px;font-size:11px}
+.bug-toolbar input{flex:1;min-width:180px}.bug-toolbar select{min-width:135px}
+.bug-summary{display:flex;flex-wrap:wrap;gap:15px;padding:8px 11px;border-bottom:1px solid #e0e6ec;background:#fbfcfd;color:#748396;font-size:10px}
+.bug-summary strong{color:#405a77}
+.bug-title-cell{display:flex;flex-direction:column;gap:3px;min-width:190px;white-space:normal}
+.bug-title-cell strong{color:#354b63;font-size:11px}.bug-title-cell small{color:#8995a2;font-size:9px}
+.bug-tag{display:inline-block;padding:4px 7px;border:1px solid #cbd4dd;background:#f0f3f6;color:#617286;font-size:9px;white-space:nowrap}
+.bug-tag.severity-critical{border-color:#e4b7b0;background:#fbefed;color:#a33f35}
+.bug-tag.severity-high{border-color:#e8c9a8;background:#fbf3e8;color:#94602b}
+.bug-tag.status-fixed,.bug-tag.status-tested,.bug-tag.status-closed{border-color:#b9d8c4;background:#edf6f0;color:#3e7853}
+.bug-modal{width:min(100%,700px);max-height:min(92vh,850px);overflow:auto;border:1px solid #9eafc1;border-top:3px solid #d65b38;background:#f8fafc;box-shadow:0 18px 55px #1e2d3e40}
+.bug-form-grid{display:grid;grid-template-columns:1fr 1fr;gap:11px;padding:16px 18px 8px}
+.bug-form-grid label{display:flex;flex-direction:column;gap:5px;color:#50657b;font-size:11px;font-weight:600}
+.bug-form-grid input,.bug-form-grid select,.bug-form-grid textarea{width:100%;min-height:35px;padding:7px 9px;border:1px solid #bdc9d5;border-radius:2px;background:#fff;color:#30465d;font:inherit;font-size:12px}
+.bug-form-grid textarea{min-height:90px;resize:vertical}.bug-form-grid .wide{grid-column:1/-1}
+.bug-modal .modal-actions{padding-bottom:15px}
+@media(max-width:650px){.bug-form-grid{grid-template-columns:1fr}.bug-form-grid .wide{grid-column:auto}.bug-toolbar{align-items:stretch;flex-direction:column}.bug-toolbar input,.bug-toolbar select{width:100%}}
