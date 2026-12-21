@@ -80,6 +80,20 @@
           <div class="table-footer"><span id="bug-count">– Fehler</span><span>Manuelle und automatisch erkannte Fehler</span></div>
         </section>
       </section>
+      <section id="page-releases" class="page-view" hidden>
+        <div class="page-heading"><div><div class="eyebrow">VERÖFFENTLICHUNGEN</div><h1>Versionen & Releases</h1><p>Versionsstände, Änderungen und Freigaben der JF Softwarefamilie verwalten.</p></div><button id="new-release-button" class="primary-button compact-button" type="button">＋ Release anlegen</button></div>
+        <div id="release-notice" class="inline-notice" hidden></div>
+        <section class="panel">
+          <div class="release-toolbar">
+            <input id="release-search" type="search" placeholder="Version oder Release suchen …" aria-label="Releases suchen">
+            <select id="release-program-filter" aria-label="Programm filtern"><option value="">Alle Programme</option></select>
+            <select id="release-status-filter" aria-label="Status filtern"><option value="">Alle Status</option><option value="development">Entwicklung</option><option value="internal_testing">Interner Test</option><option value="beta">Beta</option><option value="approved">Freigegeben</option><option value="published">Veröffentlicht</option><option value="withdrawn">Zurückgezogen</option></select>
+          </div>
+          <div class="release-summary" id="release-summary"></div>
+          <div class="table-scroll"><table class="data-table"><thead><tr><th>Version</th><th>Programm</th><th>Status</th><th>Veröffentlichung</th><th>Verantwortlich</th><th></th></tr></thead><tbody id="release-table-body"><tr><td colspan="6" class="table-empty">Releases werden geladen …</td></tr></tbody></table></div>
+          <div class="table-footer"><span id="release-count">– Releases</span><span>Versionshistorie aller Programme</span></div>
+        </section>
+      </section>
       <section id="page-developers" class="page-view" hidden>
         <div class="page-heading"><div><div class="eyebrow">BENUTZERVERWALTUNG</div><h1>Entwickler</h1><p>Entwicklerkonten, Rollen und Programmzuweisungen verwalten.</p></div><button id="new-developer-button" class="primary-button compact-button" type="button">＋ Entwickler anlegen</button></div>
         <section class="panel">
@@ -96,5 +110,5 @@
   </main>
   <footer class="statusbar"><span class="status-light"></span><span>Angemeldet</span><span class="status-spacer"></span><span>JF Center</span><span>Interner Entwicklerbereich</span></footer>
 </div>
-<script type="module" src="./dashboard.js?v=8"></script>
+<script type="module" src="./dashboard.js?v=10"></script>
 </body></html>
