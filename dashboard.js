@@ -1,6 +1,8 @@
 import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.90.1/+esm";
 const supabase=createClient("https://qtoggqoxggzcxvkocoap.supabase.co","sb_publishable_fPiwo7_vH1pv1j6UJYuVdQ_Hqi-1IkG",{auth:{persistSession:true,autoRefreshToken:true}});
+import { initDevelopers } from "./developers.js";
 const $=s=>document.querySelector(s);
+let currentRole = null;
 const safe=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const nav={
  start:{label:"Start",items:[["overview","Übersicht","⌂"],["programs","Programme","▦"],["developers","Entwickler","♙"]]},
@@ -55,9 +57,9 @@ async function load(){
  if(authError||!session){location.replace("./index.html");return;}
  const {data:dev,error:devError}=await supabase.from("jfc_developers").select("first_name,last_name,username,email,role,status").eq("auth_user_id",session.user.id).maybeSingle();
  if(devError||!dev||dev.status!=="active"){await supabase.auth.signOut();location.replace("./index.html");return;}
- $("#user-email").textContent=dev.email;
+ currentRole=dev.role;\n $("#user-email").textContent=dev.email;
  $("#user-role").textContent=({main_admin:"Hauptadministrator",admin:"Administrator",developer:"Entwickler",support:"Support",observer:"Beobachter"})[dev.role]||"Entwickler";
- const specs=[
+ if(dev.role==="main_admin") initDevelopers(supabase,dev,session);\n else { const devButton=document.querySelector("#new-developer-button"); if(devButton) devButton.hidden=true; }\n const specs=[
   ["programs",supabase.from("jfc_programs").select("id",{count:"exact",head:true})],
   ["tasks",supabase.from("jfc_tasks").select("id",{count:"exact",head:true}).neq("status","Done")],
   ["bugs",supabase.from("jfc_bugs").select("id",{count:"exact",head:true}).neq("status","Closed")],
