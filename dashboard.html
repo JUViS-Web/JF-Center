@@ -129,6 +129,17 @@
         <div class="page-heading"><div><div class="eyebrow">DATENSICHERUNG</div><h1>Backups</h1><p>Sicherungsstände dokumentieren und den Bearbeitungsstatus nachverfolgen.</p></div><button id="new-backup-button" class="primary-button compact-button" type="button">＋ Backup dokumentieren</button></div>
         <div id="backup-notice" class="inline-notice" hidden></div>
         <div class="system-note">JF Center dokumentiert hier Backups. Das tatsächliche Erstellen und Wiederherstellen einer Datensicherung erfolgt weiterhin über den jeweiligen Speicher- bzw. Datenbankdienst.</div>
+        <section id="backup-create-panel" class="panel backup-create-panel" hidden>
+          <div class="panel-header"><h2>Backup-Eintrag dokumentieren</h2><button id="backup-cancel" class="subtle-link" type="button">Schließen</button></div>
+          <form id="backup-create-form" class="system-form">
+            <label>Programm<select id="backup-program" required><option value="">Programm auswählen</option></select></label>
+            <label>Backup-Typ<select id="backup-type"><option value="manual">Manuell</option><option value="scheduled">Geplant</option></select></label>
+            <label>Speicherreferenz<input id="backup-reference" type="text" placeholder="z. B. Dateiname, Bucket oder Speicherpfad"></label>
+            <label>Notiz<input id="backup-notes" type="text" placeholder="Optionale Beschreibung"></label>
+            <div class="system-form-actions"><button class="primary-button compact-button" type="submit">Eintrag speichern</button></div>
+            <p class="system-footnote">Neue Einträge starten mit dem Status „Ausstehend“. Erst nach erfolgter Sicherung den Status auf „Abgeschlossen“ setzen.</p>
+          </form>
+        </section>
         <section class="panel">
           <div class="system-toolbar"><select id="backup-program-filter" aria-label="Programm filtern"><option value="">Alle Programme</option></select><select id="backup-status-filter" aria-label="Status filtern"><option value="">Alle Status</option><option value="pending">Ausstehend</option><option value="running">Läuft</option><option value="completed">Abgeschlossen</option><option value="failed">Fehlgeschlagen</option><option value="restored">Wiederhergestellt</option></select></div>
           <div class="table-scroll"><table class="data-table"><thead><tr><th>Erstellt</th><th>Programm</th><th>Typ</th><th>Status</th><th>Speicherreferenz</th><th>Größe</th><th>Notiz</th><th></th></tr></thead><tbody id="backup-table-body"><tr><td colspan="8" class="table-empty">Backups werden geladen …</td></tr></tbody></table></div>
